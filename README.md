@@ -2,7 +2,13 @@
 
 Sixty all-day observances in JSON and RFC 5545 iCalendar format. Coverage includes Spring Festival, Lantern Festival, Dragon Boat, Qixi, Mid-Autumn and Double Ninth. Dates use the Chinese lunisolar calendar for China standard time. These observances have a fixed lunar month and day. Legal public holidays, days off and make-up working days follow separate official schedules.
 
-Import `festivals.ics` into a calendar app. To subscribe to updates after publishing a repository, open its ICS file on the default branch, copy the Raw HTTPS URL and choose “subscribe from URL” in the client. Calendar clients choose their own refresh interval. Each event has a stable UID and an exclusive next-day end date.
+Import `festivals.ics` into a calendar app or paste the [public ICS feed](https://raw.githubusercontent.com/dongzhenzhen123/chinese-festival-dates/main/festivals.ics) into the client's “subscribe from URL” field. Calendar clients choose their own refresh interval. Each event has a stable UID and an exclusive next-day end date.
+
+To extract just the six dates for 2030 as tab-separated text, run the following from the checkout with Node.js.
+
+```sh
+node -e "const rows=require('./festivals.json'); for(const row of rows.filter(x=>x.lunar_year===2030)) console.log([row.date,row.name].join('\t'))"
+```
 
 ```sh
 node build.mjs
