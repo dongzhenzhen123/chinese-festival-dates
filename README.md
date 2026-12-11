@@ -4,6 +4,15 @@ Sixty all-day observances in JSON and RFC 5545 iCalendar format. Coverage includ
 
 Import `festivals.ics` into a calendar app or paste the [public ICS feed](https://raw.githubusercontent.com/dongzhenzhen123/chinese-festival-dates/main/festivals.ics) into the client's “subscribe from URL” field. Calendar clients choose their own refresh interval. Each event has a stable UID and an exclusive next-day end date.
 
+Find the next observance offline with Node.js 18.3 or later. Run `node next.mjs` for the current moment. To check one festival for a particular instant, run:
+
+```sh
+node next.mjs --festival spring-festival --at 2027-02-05T15:59:59Z
+node --test next.test.mjs
+```
+
+The example returns one second until Spring Festival on February 6 in China. During that civil day the result is `ongoing` with zero seconds remaining until the start. An explicit timestamp needs a UTC offset. A result of `null` means the dataset contains no later matching observance. [Compare the 2027 date and countdown online](https://chinesefestivalcalendar.com/resources/practical-guides/chinese-new-year-2027-date-and-china-time-countdown.html).
+
 To extract just the six dates for 2030 as tab-separated text, run the following from the checkout with Node.js.
 
 ```sh
